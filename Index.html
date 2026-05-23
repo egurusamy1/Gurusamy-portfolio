@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gurusamy E — AML & Compliance Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Syne+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --gold: #c8963e;
+    --gold-light: #e8be72;
+    --teal: #1a4a4a;
+    --teal-mid: #2a6b6b;
+    --teal-pale: #d4e8e8;
+    --rust: #8b3a2a;
+    --line: rgba(13,13,13,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'Syne Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 900;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--teal);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.65;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--teal);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,62,0.18) 0%, transparent 70%);
+  }
+  .hero-left::after {
+    content: 'G';
+    position: absolute;
+    top: 3rem; left: 3rem;
+    font-family: var(--serif);
+    font-size: 22rem;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    user-select: none;
+  }
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--gold-light);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.3s forwards;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 5.5vw, 5.5rem);
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-tagline {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 360px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.7s forwards;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--gold);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    width: fit-content;
+    transition: background 0.2s, transform 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.9s forwards;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .hero-cta-arrow { font-size: 1.1rem; }
+
+  .hero-right {
+    background: var(--paper);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5rem 5rem 5rem;
+    position: relative;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 47px,
+      var(--line) 47px,
+      var(--line) 48px
+    );
+    pointer-events: none;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    position: relative;
+  }
+  .stat-item {
+    opacity: 0;
+    animation: fadeUp 0.6s forwards;
+  }
+  .stat-item:nth-child(1) { animation-delay: 0.8s; }
+  .stat-item:nth-child(2) { animation-delay: 1.0s; }
+  .stat-item:nth-child(3) { animation-delay: 1.2s; }
+  .stat-item:nth-child(4) { animation-delay: 1.4s; }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 3.8rem;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-number span { color: var(--gold); }
+  .stat-desc {
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(13,13,13,0.55);
+  }
+  .contact-strip {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 1.6s forwards;
+    position: relative;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .contact-icon {
+    width: 28px; height: 28px;
+    background: var(--teal);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+    border-radius: 2px;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 7rem 0;
+    position: relative;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--teal);
+    line-height: 1.15;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    margin-left: 1rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--teal); }
+  #about .section-title { color: #fff; }
+  #about .section-num { color: var(--gold-light); }
+  #about .section-line { background: rgba(255,255,255,0.15); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-body {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.85;
+  }
+  .about-highlight {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+  .skills-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+  .skill-tag {
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.9);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .skill-tag:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--teal);
+  }
+  .skills-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--paper); }
+  .timeline {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--line);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute;
+    left: -2.5rem;
+    top: 8px;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    transform: translateX(-4.5px);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--teal);
+    line-height: 1.2;
+  }
+  .timeline-period {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--gold);
+    white-space: nowrap;
+    margin-top: 0.15rem;
+  }
+  .timeline-company {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--teal-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .timeline-bullets li {
+    font-size: 0.9rem;
+    color: rgba(13,13,13,0.75);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+    top: 0.1rem;
+  }
+
+  /* ── CAREER HIGHLIGHTS ── */
+  #highlights { background: #fff; }
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .highlight-card {
+    border: 1px solid var(--line);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+  }
+  .highlight-card.visible { opacity: 1; transform: translateY(0); }
+  .highlight-card:hover { box-shadow: 0 12px 40px rgba(26,74,74,0.12); transform: translateY(-4px); }
+  .highlight-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+  .highlight-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .highlight-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+  .highlight-body {
+    font-size: 0.85rem;
+    color: rgba(13,13,13,0.65);
+    line-height: 1.65;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--paper); }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .edu-card {
+    background: var(--teal);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .edu-card.visible { opacity: 1; transform: translateY(0); }
+  .edu-card::after {
+    content: attr(data-year);
+    position: absolute;
+    bottom: -1rem; right: 1rem;
+    font-family: var(--serif);
+    font-size: 5rem;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .edu-institution {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+  .edu-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 1rem;
+  }
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+  }
+  .edu-marks {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: #fff;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 4rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    color: #fff;
+  }
+  .footer-name em { color: var(--gold); font-style: italic; }
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 0.3rem;
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: right;
+  }
+  .footer-contact a {
+    font-size: 0.88rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-contact a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 9rem 2.5rem 4rem; min-height: 60vh; }
+    .hero-right { padding: 4rem 2.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .highlights-grid { grid-template-columns: 1fr 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .container { padding: 0 1.5rem; }
+  }
+  @media (max-width: 600px) {
+    .highlights-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; text-align: center; }
+    .footer-contact { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">E. Gurusamy</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#highlights">Achievements</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-label">AML · ATF · KYC · Compliance</div>
+    <h1 class="hero-name">Gurusamy<br><em>E.</em></h1>
+    <p class="hero-tagline">
+      15+ years combating financial crime — money laundering, terrorist financing, 
+      and economic sanction circumvention at Standard Chartered Bank.
+    </p>
+    <a href="#experience" class="hero-cta">
+      View Experience <span class="hero-cta-arrow">↓</span>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">15<span>+</span></div>
+        <div class="stat-desc">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-desc">Roles Held</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">20<span>+</span></div>
+        <div class="stat-desc">Team Members Led</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-desc">AML Domains</div>
+      </div>
+    </div>
+    <div class="contact-strip">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        Chennai, Tamil Nadu, India — 600001
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        +91 98416 55520
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        gurusamy_e@yahoo.in
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01 —</span>
+      <h2 class="section-title">Professional Summary</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="about-highlight">"Result-oriented FCC specialist who works as effectively solo as in a team."</p>
+        <p class="about-body">
+          A seasoned Associate Manager at Standard Chartered Bank with deep expertise in 
+          FCC, AML, and ATF. Trained across the full compliance lifecycle — Screening, 
+          KYC, Transaction Monitoring, Financial Investigation, and SAR Reporting — 
+          Gurusamy has consistently protected the bank from financial crime exposure 
+          across multiple geographies and regulatory environments.
+          <br><br>
+          Throughout his career he has mentored analysts, driven process migrations, 
+          participated in regulatory audits (GIA, Technology, Internal QA), and 
+          contributed to major system implementations including Mantas and Sintel.
+        </p>
+      </div>
+      <div>
+        <p class="skills-label">Core Expertise</p>
+        <div class="skills-cloud">
+          <span class="skill-tag">Team Management</span>
+          <span class="skill-tag">Analytics & Testing</span>
+          <span class="skill-tag">Mentoring & Training</span>
+          <span class="skill-tag">Problem Solving</span>
+          <span class="skill-tag">Quality Control</span>
+          <span class="skill-tag">Managing Change</span>
+          <span class="skill-tag">MIS Reporting</span>
+          <span class="skill-tag">RFI Mail Desk</span>
+          <span class="skill-tag">KYC / CDD</span>
+          <span class="skill-tag">SAR Reporting</span>
+          <span class="skill-tag">Sanctions Screening</span>
+          <span class="skill-tag">PEP / Adverse Media</span>
+          <span class="skill-tag">Process Documentation</span>
+          <span class="skill-tag">Stakeholder Engagement</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02 —</span>
+      <h2 class="section-title">Career Journey</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Associate Manager</div>
+          <div class="timeline-period">NOV 2021 — PRESENT</div>
+        </div>
+        <div class="timeline-company">Standard Chartered Bank</div>
+        <ul class="timeline-bullets">
+          <li>Managing a team of 12 compliance analysts across watchlist screening operations.</li>
+          <li>Reviewing name matches against PEP, Adverse Media, and DENY lists; closing false positives and escalating exact matches.</li>
+          <li>Provided inputs for tuning watchlist screening logic, significantly reducing false positive volumes.</li>
+          <li>Handling external/internal queries and referral desk, initiating RFIs to RMs and Business units.</li>
+          <li>Monitoring TAT, CAD, and MIS reports; managing queue and team throughput daily.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Specialist — Monitoring & Screening</div>
+          <div class="timeline-period">OCT 2019 — OCT 2021</div>
+        </div>
+        <div class="timeline-company">Standard Chartered Global Business Service</div>
+        <ul class="timeline-bullets">
+          <li>Cross-trained during COVID-19 in both Transactions Screening and Name Screening to support backlog clearance.</li>
+          <li>Handled 1st Level Assess and 2nd Level Analysis cases across multiple country queues.</li>
+          <li>Managed team capacity planning and real-time case queue distribution.</li>
+          <li>Performed sanity checks on detection scenarios for customer-segment alert generation.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Specialist — Investigations</div>
+          <div class="timeline-period">OCT 2017 — SEP 2019</div>
+        </div>
+        <div class="timeline-company">Standard Chartered Global Business Service</div>
+        <ul class="timeline-bullets">
+          <li>Led a team of 12; motivated members to achieve department and business unit goals.</li>
+          <li>Investigated account holders for adverse news and conducted watchlist due diligence reporting.</li>
+          <li>Reviewed compliance monitoring reports for suspicious/unusual activity patterns.</li>
+          <li>Supported migration to the Mantas case management system; assisted in testing and staff training.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Team Leader</div>
+          <div class="timeline-period">OCT 2016 — SEP 2017</div>
+        </div>
+        <div class="timeline-company">Standard Chartered Global Business Service</div>
+        <ul class="timeline-bullets">
+          <li>Led a team of 20 analysts; drove quality execution for sensitive compliance matters.</li>
+          <li>Attended daily/weekly/monthly service calls with country stakeholders on AML issues.</li>
+          <li>Supported migration of country TM processes to the SCB Hub in Malaysia and helped establish the local team.</li>
+          <li>Participated in specialized look-back projects for high-risk individuals and companies.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Senior Analyst</div>
+          <div class="timeline-period">OCT 2015 — SEP 2016</div>
+        </div>
+        <div class="timeline-company">Scope International (Standard Chartered)</div>
+        <ul class="timeline-bullets">
+          <li>Liaised with Relationship Managers to assess risk exposure; documented findings per KYC policy.</li>
+          <li>Reviewed CDD documents and account activities; mitigated risk escalated via intelligence exchange.</li>
+          <li>Analysed SAR feedback from Central Bank; coordinated evidence upload to regulatory portal.</li>
+          <li>Managed a team of 15 compliance staff.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-header">
+          <div class="timeline-role">Analyst → Junior Analyst</div>
+          <div class="timeline-period">AUG 2008 — SEP 2015</div>
+        </div>
+        <div class="timeline-company">Scope International (Standard Chartered)</div>
+        <ul class="timeline-bullets">
+          <li>Performed Enhanced Due Diligence for complex wholesale and correspondent banking cases.</li>
+          <li>Conducted Independent Quality Assurance for the AML transaction monitoring unit.</li>
+          <li>Reviewed and monitored Consumer & Wholesale Banking customer transactions for suspicious activity.</li>
+          <li>Participated in Sintel project testing, UVT, UAT, and BCP readiness exercises.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CAREER HIGHLIGHTS -->
+<section id="highlights">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03 —</span>
+      <h2 class="section-title">Key Achievements</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="highlights-grid">
+
+      <div class="highlight-card">
+        <div class="highlight-icon">🏆</div>
+        <div class="highlight-title">Team Mentoring Award</div>
+        <div class="highlight-body">Recognised for excellence in team mentoring and effective management of all team activities across the compliance operations unit.</div>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">🌏</div>
+        <div class="highlight-title">DIFC Special Project — CEDAR</div>
+        <div class="highlight-body">Supported a critical legal and regulatory project (CEDAR) related to AML control laws and regulations for SME groups in the UAE Country jurisdiction.</div>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">🔍</div>
+        <div class="highlight-title">Multi-Audit Champion</div>
+        <div class="highlight-body">Successfully participated in GIA Audit, Technology Audit, Internal Audit, and Quality Assurance exercises, all completed effectively per group policy norms.</div>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">🧭</div>
+        <div class="highlight-title">Global Team Migration</div>
+        <div class="highlight-body">Spearheaded the migration of country Transaction Monitoring processes to the SCB Hub in Malaysia, including team setup and knowledge transfer.</div>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">⚙️</div>
+        <div class="highlight-title">System Implementation Lead</div>
+        <div class="highlight-body">Played an active role in migrating to the Mantas case management system — including testing, staff training, and post-go-live support.</div>
+      </div>
+
+      <div class="highlight-card">
+        <div class="highlight-icon">📊</div>
+        <div class="highlight-title">Risk Narrative Reporting</div>
+        <div class="highlight-body">Prepared detailed narrative reports for management on potential AML regulatory risks and opportunities, supporting strategic compliance decisions.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04 —</span>
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-grid">
+
+      <div class="edu-card" data-year="2008">
+        <div class="edu-degree">B.E. Computer Science & Engineering</div>
+        <div class="edu-institution">Lord Venkateshwaraa Engineering College, Kanchipuram<br>Anna University</div>
+        <div class="edu-meta">
+          <span class="edu-year">2008</span>
+          <span class="edu-marks">70%</span>
+        </div>
+      </div>
+
+      <div class="edu-card" data-year="2004">
+        <div class="edu-degree">Higher Secondary Certificate (H.S.C)</div>
+        <div class="edu-institution">St. Thomas Matriculation Higher Secondary School, Tuticorin<br>State Board</div>
+        <div class="edu-meta">
+          <span class="edu-year">2004</span>
+          <span class="edu-marks">82%</span>
+        </div>
+      </div>
+
+      <div class="edu-card" data-year="2002">
+        <div class="edu-degree">S.S.L.C (Secondary School Leaving Certificate)</div>
+        <div class="edu-institution">St. Thomas Matriculation Higher Secondary School, Tuticorin<br>Matriculation Board</div>
+        <div class="edu-meta">
+          <span class="edu-year">2002</span>
+          <span class="edu-marks">67%</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-name">E. <em>Gurusamy</em></div>
+    <div class="footer-tagline">FCC · AML · ATF Specialist · Chennai</div>
+  </div>
+  <div class="footer-contact">
+    <a href="tel:+919841655520">+91 98416 55520</a>
+    <a href="mailto:gurusamy_e@yahoo.in">gurusamy_e@yahoo.in</a>
+    <a>Chennai, Tamil Nadu — 600001</a>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.timeline-item, .highlight-card, .edu-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Stagger highlight cards
+  document.querySelectorAll('.highlight-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.08}s`;
+  });
+
+  // Stagger edu cards
+  document.querySelectorAll('.edu-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.12}s`;
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.opacity = a.getAttribute('href') === `#${current}` ? '1' : '0.65';
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--teal)' : '';
+    });
+  });
+</script>
+</body>
+</html>
